@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Grupo</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+
+      <h1>
+        Autenticação
+      </h1>
+
+    </header>
+
+    <article>
+
+      <img src = "WhatsApp Image 2026-05-12 at 14.01.03.jpeg"
+        alt="Grupo"
+        width="250"
+      >
+
+    </article>
+
+    <footer>
+
+      <p>
+        Grupo: Paola, Giovana Contieri, Giovanna Costa, Ana Clara e Anna Beatriz
+      </p>
+
+    </footer>
+
+  </div>
+
+  <script>
+
+    const token =
+      localStorage.getItem("token");
+
+    // SEM TOKEN
+    if(!token){
+
+      window.location.replace(
+        "index.html"
+      );
+
+    }
+
+    // VERIFICA TOKEN
+    fetch(
+      "http://localhost:3000/grupo",
+      {
+        headers: {
+          Authorization:
+            `Bearer ${token}`
+        }
+      }
+    )
+    .then(resposta => {
+
+      if(!resposta.ok){
+
+        window.location.replace(
+          "index.html"
+        );
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
